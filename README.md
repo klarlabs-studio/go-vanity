@@ -4,12 +4,16 @@ Vanity import host for Klarlabs Go packages: `go.klarlabs.de/<pkg>` → `github.
 
 ## Packages
 
-See [`packages.tsv`](packages.tsv) — one line per package: `<import name>\t<github repo>`.
+See [`packages.tsv`](packages.tsv) — one line per package: `<import name>\t<github repo>[\t<subdir>]`.
+The optional subdir names the module's directory inside the repository (Go 1.25+
+`go-import` subdir field); that module's tags must be prefixed with it, e.g.
+`compat/mcp/v1.31.0`.
 
 | Import path | Repository |
 |---|---|
 | `go.klarlabs.de/agent` | [klarlabs-studio/agent-go](https://github.com/klarlabs-studio/agent-go) |
-| `go.klarlabs.de/mcp` | [klarlabs-studio/mcp-go](https://github.com/klarlabs-studio/mcp-go) |
+| `go.klarlabs.de/mcp` | [klarlabs-studio/mote](https://github.com/klarlabs-studio/mote), subdir `compat/mcp` (deprecated forwarder) |
+| `go.klarlabs.de/mote` | [klarlabs-studio/mote](https://github.com/klarlabs-studio/mote) |
 | `go.klarlabs.de/axi` | [klarlabs-studio/axi-go](https://github.com/klarlabs-studio/axi-go) |
 | `go.klarlabs.de/fortify` | [klarlabs-studio/fortify](https://github.com/klarlabs-studio/fortify) |
 | `go.klarlabs.de/statekit` | [klarlabs-studio/statekit](https://github.com/klarlabs-studio/statekit) |

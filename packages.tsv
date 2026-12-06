@@ -1,5 +1,6 @@
 agent	agent-go
-mcp	mcp-go
+mcp	mote	compat/mcp
+mote	mote
 axi	axi-go
 fortify	fortify
 statekit	statekit

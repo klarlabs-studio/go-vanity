@@ -10,16 +10,20 @@ HOST="go.klarlabs.de"
 rm -rf public
 mkdir -p public
 
-# Per-package pages with go-import / go-source meta tags
-while IFS=$'\t' read -r name repo; do
+# Per-package pages with go-import / go-source meta tags.
+# Optional third column: the module's subdirectory in the repo (Go 1.25+
+# go-import "subdir" field); its tags must then be prefixed "<subdir>/".
+while IFS=$'\t' read -r name repo subdir; do
   [ -z "$name" ] && continue
+  import_subdir="${subdir:+ ${subdir}}"
+  source_dir="${subdir:+/${subdir}}"
   cat > "public/${name}.html" <<EOF
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="go-import" content="${HOST}/${name} git https://github.com/${ORG}/${repo}">
-<meta name="go-source" content="${HOST}/${name} https://github.com/${ORG}/${repo} https://github.com/${ORG}/${repo}/tree/main{/dir} https://github.com/${ORG}/${repo}/blob/main{/dir}/{file}#L{line}">
+<meta name="go-import" content="${HOST}/${name} git https://github.com/${ORG}/${repo}${import_subdir}">
+<meta name="go-source" content="${HOST}/${name} https://github.com/${ORG}/${repo} https://github.com/${ORG}/${repo}/tree/main${source_dir}{/dir} https://github.com/${ORG}/${repo}/blob/main${source_dir}{/dir}/{file}#L{line}">
 <meta http-equiv="refresh" content="0; url=https://pkg.go.dev/${HOST}/${name}">
 <title>${HOST}/${name}</title>
 </head>
@@ -69,7 +73,7 @@ EOF
 <p>Go packages by <a href="https://github.com/klarlabs-studio">Klarlabs</a>.</p>
 <ul>
 EOF
-  while IFS=$'\t' read -r name repo; do
+  while IFS=$'\t' read -r name repo _subdir; do
     [ -z "$name" ] && continue
     echo "<li><a href=\"https://pkg.go.dev/${HOST}/${name}\">${HOST}/${name}</a> — <a href=\"https://github.com/${ORG}/${repo}\">source</a></li>"
   done < packages.tsv
